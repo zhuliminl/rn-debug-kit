@@ -89,7 +89,7 @@ flowchart LR
 | React Native | 0.68+ (Hermes and JSC; old and new architecture) | Verified on an Android device with RN 0.88 (new architecture, Hermes); older versions not yet tested |
 | Expo | SDK 50+, development builds and Expo Go | Android development build (SDK 58) compiles and launches; capture not yet checked end to end; Expo Go not yet tested |
 | Platforms | Android and iOS, simulators/emulators and devices | Android verified; iOS not yet tested |
-| Node | 18, 20, 22 | In the CI matrix (CI has not run yet; tested locally on Node 18) |
+| Node | 18, 20, 22 | Build, tests and package checks pass in CI on all three |
 
 ## Roadmap
 

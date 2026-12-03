@@ -1,0 +1,46 @@
+{
+  "name": "@rn-debug-kit/client",
+  "version": "0.1.0",
+  "author": "saul",
+  "license": "MIT",
+  "description": "In-app SDK for rn-debug-kit: capture network traffic and console logs and serve mocks from React Native apps. Pure JS, no native code.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "debugging",
+    "network",
+    "inspector",
+    "mock",
+    "logging",
+    "devtools"
+  ],
+  "homepage": "https://github.com/zhuliminl/rn-debug-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhuliminl/rn-debug-kit.git",
+    "directory": "packages/client"
+  },
+  "bugs": {
+    "url": "https://github.com/zhuliminl/rn-debug-kit/issues"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@rn-debug-kit/protocol": "workspace:*"
+  },
+  "peerDependencies": {
+    "react-native": ">=0.68"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

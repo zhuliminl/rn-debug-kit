@@ -1,0 +1,8 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+.DS_Store
+
+# Mocks created while running the server from the repo root (examples keep theirs)
+/.rn-debug/

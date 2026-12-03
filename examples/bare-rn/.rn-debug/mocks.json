@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "enabled": true,
+  "appliedScenarioId": null,
+  "endpoints": [
+    {
+      "id": "todo",
+      "method": "GET",
+      "path": {
+        "kind": "exact",
+        "value": "/todos/1"
+      },
+      "query": {
+        "mode": "ignore"
+      },
+      "responses": [
+        {
+          "id": "todo-done",
+          "name": "Done",
+          "status": 200,
+          "delayMs": 0,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\n  \"userId\": 1,\n  \"id\": 1,\n  \"title\": \"Mocked: write the release notes\",\n  \"completed\": true\n}"
+        },
+        {
+          "id": "todo-error",
+          "name": "Server error",
+          "status": 500,
+          "delayMs": 0,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\n  \"error\": \"internal\",\n  \"message\": \"Mocked failure\"\n}"
+        },
+        {
+          "id": "todo-slow",
+          "name": "Slow (3 s)",
+          "status": 200,
+          "delayMs": 3000,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\n  \"userId\": 1,\n  \"id\": 1,\n  \"title\": \"Mocked: arrived after 3 seconds\",\n  \"completed\": false\n}"
+        }
+      ],
+      "activeResponseId": null
+    },
+    {
+      "id": "user",
+      "method": "GET",
+      "path": {
+        "kind": "glob",
+        "value": "/users/*"
+      },
+      "query": {
+        "mode": "ignore"
+      },
+      "responses": [
+        {
+          "id": "user-ada",
+          "name": "Ada",
+          "status": 200,
+          "delayMs": 0,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\n  \"id\": 1,\n  \"name\": \"Ada (mocked)\",\n  \"email\": \"ada@example.com\"\n}"
+        },
+        {
+          "id": "user-missing",
+          "name": "Not found",
+          "status": 404,
+          "delayMs": 0,
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\n  \"error\": \"not_found\"\n}"
+        }
+      ],
+      "activeResponseId": null
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "happy",
+      "name": "Happy path",
+      "description": "Everything succeeds with known data",
+      "bindings": [
+        {
+          "endpointId": "todo",
+          "responseId": "todo-done",
+          "enabled": true
+        },
+        {
+          "endpointId": "user",
+          "responseId": "user-ada",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "errors",
+      "name": "Errors",
+      "description": "Server error and missing user",
+      "bindings": [
+        {
+          "endpointId": "todo",
+          "responseId": "todo-error",
+          "enabled": true
+        },
+        {
+          "endpointId": "user",
+          "responseId": "user-missing",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "slow",
+      "name": "Slow network",
+      "description": "The todo takes 3 seconds; the user is real",
+      "bindings": [
+        {
+          "endpointId": "todo",
+          "responseId": "todo-slow",
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

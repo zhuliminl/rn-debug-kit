@@ -1,0 +1,35 @@
+{
+  "name": "@rn-debug-kit/protocol",
+  "version": "0.1.0",
+  "author": "saul",
+  "license": "MIT",
+  "description": "Wire protocol and mock model shared by the rn-debug-kit SDK, server and web UI",
+  "keywords": [
+    "react-native",
+    "rn-debug-kit",
+    "debugging"
+  ],
+  "homepage": "https://github.com/zhuliminl/rn-debug-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhuliminl/rn-debug-kit.git",
+    "directory": "packages/protocol"
+  },
+  "bugs": {
+    "url": "https://github.com/zhuliminl/rn-debug-kit/issues"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  }
+}

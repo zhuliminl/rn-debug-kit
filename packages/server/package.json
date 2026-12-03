@@ -1,0 +1,51 @@
+{
+  "name": "rn-debug-kit",
+  "version": "0.1.0",
+  "author": "saul",
+  "license": "MIT",
+  "description": "Browser-based network inspector, console and API mocks for React Native. Run with npx rn-debug-kit.",
+  "keywords": [
+    "react-native",
+    "expo",
+    "debugging",
+    "network",
+    "inspector",
+    "mock",
+    "har",
+    "devtools",
+    "cli"
+  ],
+  "homepage": "https://github.com/zhuliminl/rn-debug-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zhuliminl/rn-debug-kit.git",
+    "directory": "packages/server"
+  },
+  "bugs": {
+    "url": "https://github.com/zhuliminl/rn-debug-kit/issues"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "rn-debug-kit": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-web.mjs"
+  },
+  "dependencies": {
+    "@rn-debug-kit/protocol": "workspace:*",
+    "ws": "8.18.0"
+  },
+  "devDependencies": {
+    "@rn-debug-kit/web": "workspace:*",
+    "@types/ws": "8.5.13"
+  }
+}
